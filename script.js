@@ -11,25 +11,25 @@
 const SKILLS = {
   'Languages': [
     { name: 'C#',         icon: 'devicon-csharp-plain',     pct: 95, detail: 'My main language for game programming. Years of Unity work and coursework at Saxion — comfortable with clean architecture and maintainable gameplay systems.', projects: ['castle-siege', 'the-scorch', 'jiefs-diner', 'hex-maze', 'procedural-spider'] },
-    { name: 'C++',        icon: 'devicon-cplusplus-plain',  pct: 80, detail: 'Used for Unreal Engine and lower-level work. Strong on memory management and performance.', projects: ['the-hunt', 'the-hunt-map', 'opengl-renderer'] },
+    { name: 'C++',        icon: 'devicon-cplusplus-plain',  pct: 80, detail: 'Used for Unreal Engine and lower-level work. Strong on memory management and performance.', projects: ['the-hunt', 'the-hunt-map', 'opengl-renderer', 'factory-game'] },
     { name: 'Python',     icon: 'devicon-python-plain',     pct: 65, detail: 'Tooling, scripting, and quick prototypes.', projects: [] },
-    { name: 'JavaScript', icon: 'devicon-javascript-plain', pct: 65, detail: 'Web projects like this portfolio — comfortable with the fundamentals and DOM work.', projects: [] },
+    { name: 'JavaScript', icon: 'devicon-javascript-plain', pct: 65, detail: 'Web projects like this portfolio — comfortable with the fundamentals and DOM work.', projects: ['this-site'] },
     { name: 'Lua',        icon: 'devicon-lua-plain',        pct: 40, detail: 'Scripting in a few engines and game mods.', projects: [] }
   ],
   'Engines & Tools': [
     { name: 'Unity',   icon: 'devicon-unity-plain',           pct: 95, detail: 'My primary engine. Confident across the editor, C# scripting, physics, UI, and the asset pipeline.', projects: ['castle-siege', 'the-scorch', 'jiefs-diner', 'hex-maze', 'procedural-spider'] },
-    { name: 'Unreal',  icon: 'devicon-unrealengine-original', pct: 65, detail: 'Built a full vertical slice in UE5 — GAS combat, StateTree AI, and procedural generation in C++ and Blueprints.', projects: ['the-hunt', 'the-hunt-map'] },
+    { name: 'Unreal',  icon: 'devicon-unrealengine-original', pct: 65, detail: 'Built a full vertical slice in UE5 — GAS combat, StateTree AI, and procedural generation in C++ and Blueprints.', projects: ['the-hunt', 'the-hunt-map', 'factory-game'] },
     { name: '.NET',    icon: 'devicon-dotnetcore-plain',      pct: 80, detail: 'The framework behind my C# work.', projects: ['castle-siege', 'the-scorch', 'jiefs-diner'] },
     // two icons on one row — `icons` takes an array, `icon` still works for single
-    { name: 'Visual Studio & VS Code', icon: 'devicon-visualstudio-plain', pct: 95, detail: 'My daily editors — Visual Studio for C++ and C# engine work, VS Code for everything else. Debugging, extensions, the whole workflow.', projects: ['the-hunt', 'castle-siege', 'the-scorch', 'jiefs-diner', 'opengl-renderer'] }
+    { name: 'Visual Studio & VS Code', icon: 'devicon-visualstudio-plain', pct: 95, detail: 'My daily editors — Visual Studio for C++ and C# engine work, VS Code for everything else. Debugging, extensions, the whole workflow.', projects: ['the-hunt', 'castle-siege', 'the-scorch', 'jiefs-diner', 'opengl-renderer', 'factory-game'] }
   ],
   'Version Control': [
-    { name: 'Git',    icon: 'devicon-git-plain',      pct: 80, detail: 'Daily across solo and team projects — branching, merging, clean history.', projects: ['the-hunt', 'the-scorch', 'castle-siege', 'jiefs-diner'] },
-    { name: 'GitHub', icon: 'devicon-github-original', pct: 80, detail: 'Where I host and collaborate — PRs, issues, project boards.', projects: ['the-hunt', 'the-scorch', 'castle-siege', 'jiefs-diner', 'hex-maze'] },
+    { name: 'Git',    icon: 'devicon-git-plain',      pct: 80, detail: 'Daily across solo and team projects — branching, merging, clean history.', projects: ['the-hunt', 'the-scorch', 'castle-siege', 'jiefs-diner', 'factory-game', 'this-site'] },
+    { name: 'GitHub', icon: 'devicon-github-original', pct: 80, detail: 'Where I host and collaborate — PRs, issues, project boards.', projects: ['the-hunt', 'the-scorch', 'castle-siege', 'jiefs-diner', 'hex-maze', 'this-site'] },
     { name: 'GitLab', icon: 'devicon-gitlab-plain',    pct: 65, detail: 'Team settings including CI/CD pipelines.', projects: [] }
   ],
   'Learning': [
-    { name: 'Unreal Engine 5', icon: 'devicon-unrealengine-original', pct: 65, detail: 'Actively deepening this one — I have a project running in UE5 and I keep pushing further into the engine\u2019s systems rather than treating it as finished.', projects: ['the-hunt', 'the-hunt-map'] },
+    { name: 'Unreal Engine 5', icon: 'devicon-unrealengine-original', pct: 65, detail: 'Actively deepening this one — I have a project running in UE5 and I keep pushing further into the engine\u2019s systems rather than treating it as finished.', projects: ['the-hunt', 'the-hunt-map', 'factory-game'] },
     // no devicon for VR, so this row uses an inline SVG instead of an icon font
     { name: 'VR Development', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3.2a2 2 0 0 1-1.6-.8l-1-1.3a1.5 1.5 0 0 0-2.4 0l-1 1.3a2 2 0 0 1-1.6.8H4.5a2 2 0 0 1-2-2z"/></svg>', pct: 20, detail: 'Just starting out. Learning how VR actually works under the hood and building toward hand tracking.', projects: [] }
   ]
@@ -43,6 +43,12 @@ const SKILLS = {
 //  link  : optional { href, label }
 // ════════════════════════════════════════════════════════════════
 const NOW = [
+  {
+    tag: 'In development',
+    title: 'Factory Game',
+    text: 'A factory game in Unreal. This is what I work on every day at the moment. There\u2019s a miner, conveyors and a smelter so far.',
+    link: { href: 'project.html?id=factory-game', label: 'See the project' }
+  },
   {
     tag: 'Ongoing',
     title: 'The Hunt, past the vertical slice',
@@ -64,188 +70,104 @@ const NOW = [
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ── Skills: tabs + proficiency-bar list with hover detail ──────
-// Resolve a skill's project IDs into clickable chips linking to the detail page.
-// IDs that don't exist in PROJECTS are skipped, so you can list them early.
-function skillProjectLinks(ids) {
-  if (!ids || !ids.length || typeof PROJECTS === 'undefined') return '';
-  const links = ids
-    .map((id) => PROJECTS.find((p) => p.id === id))
-    .filter(Boolean)
-    .map((p) => `<a class="skill-proj-link" href="project.html?id=${encodeURIComponent(p.id)}">${p.title} \u2197</a>`)
-    .join('');
-  if (!links) return '';
-  return `<div class="skill-projects">
-            <span class="skill-projects-label">Used in</span>${links}
-          </div>`;
-}
+// ── Skills: skills on the sides, projects in the middle, and a drawn
+//  line wherever a skill was used. Everything comes from the `projects`
+//  list of each skill. The shading in a skill box is its `pct`.
+// ────────────────────────────────────────────────────────────────
+const SKILL_SIDES = { left: ['Languages', 'Learning'], right: ['Engines & Tools', 'Version Control'] };
+// things a skill can point to that are not a project page
+const EXTRA_NODES = [{ id: 'this-site', title: 'This site' }];
 
 function buildSkills() {
-  const tabsEl = document.getElementById('skillTabs');
-  const gridEl = document.getElementById('skillGrid');
-  if (!tabsEl || !gridEl) return;
+  const map = document.getElementById('skillMap');
+  if (!map || typeof PROJECTS === 'undefined') return;
 
-  const categories = Object.keys(SKILLS);
+  // deep dives count as the project they belong to
+  const top = (id) => { const p = PROJECTS.find((x) => x.id === id); return p && p.parent ? p.parent : id; };
+  const skills = [];
+  const column = (side) => `<div class="sk-col sk-${side}">` + SKILL_SIDES[side].map((cat) => `
+    <h3>${cat}</h3>` + SKILLS[cat].map((s) => {
+      skills.push({ ...s, side, uses: [...new Set((s.projects || []).map(top))] });
+      return `<button type="button" class="sk-node" data-skill="${skills.length - 1}">
+        <span class="sk-fill" style="width:${s.pct || 0}%"></span>
+        ${s.svg ? `<span class="sk-icon">${s.svg}</span>` : `<i class="sk-icon ${s.icon}"></i>`}
+        <span class="sk-name">${s.name}</span>
+      </button>`;
+    }).join('')).join('') + '</div>';
+  const left = column('left'), right = column('right');
 
-  const animateBars = () => {
-    const bars = gridEl.querySelectorAll('.skill-bar-fill');
-    // start at 0, then grow to target on the next frames (animated fill)
-    bars.forEach((bar) => { bar.style.width = '0%'; });
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        bars.forEach((bar) => { bar.style.width = (bar.dataset.pct || '0') + '%'; });
-      });
+  const used = new Set(skills.flatMap((s) => s.uses));
+  const nodes = PROJECTS.concat(EXTRA_NODES).filter((p) => used.has(p.id));
+  const middle = `<div class="sk-col sk-mid"><h3>Used in</h3>` + nodes.map((p) => (PROJECTS.includes(p)
+    ? `<a class="sk-proj" data-proj="${p.id}" href="project.html?id=${encodeURIComponent(p.id)}">${p.title}</a>`
+    : `<span class="sk-proj" data-proj="${p.id}">${p.title}</span>`)).join('') + '</div>';
+
+  map.innerHTML = `<div class="sk-board"><svg class="sk-lines" aria-hidden="true"></svg>${left}${middle}${right}</div>
+    <div class="sk-note" aria-live="polite"></div>`;
+  const board = map.querySelector('.sk-board'), svg = map.querySelector('.sk-lines'), note = map.querySelector('.sk-note');
+  const skillEl = (i) => board.querySelector(`[data-skill="${i}"]`);
+  const projEl = (id) => board.querySelector(`[data-proj="${id}"]`);
+
+  // ── the lines ──
+  let wires = [];
+  const draw = () => {
+    const box = board.getBoundingClientRect();
+    if (!box.width) return;
+    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    const narrow = getComputedStyle(board).getPropertyValue('--narrow').trim() === '1';
+    let seed = 5, html = '';
+    const rnd = (a) => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647 * 2 - 1) * a; };
+    const ports = new Set(), list = [];
+    skills.forEach((s, i) => s.uses.forEach((id) => {
+      const a = skillEl(i).getBoundingClientRect(), e = projEl(id);
+      if (!e) return;
+      const b = e.getBoundingClientRect(), ltr = narrow || s.side === 'left';
+      const x0 = (ltr ? a.right - 3 : a.left + 3) - box.left, y0 = a.top + a.height / 2 - box.top;
+      const x1 = (ltr ? b.left + 3 : b.right - 3) - box.left, y1 = b.top + b.height / 2 - box.top;
+      const dx = x1 - x0, m = x0 + dx * .5 + rnd(8);
+      const my = (y0 + y1) / 2 + rnd(5);
+      html += `<path data-s="${i}" data-p="${id}" pathLength="1" d="M${x0} ${y0}C${x0 + dx * .28 + rnd(6)} ${y0 + rnd(4)} ${m - dx * .16} ${my - (y1 - y0) * .22} ${m} ${my}S${x1 - dx * .25 + rnd(6)} ${y1 + rnd(4)} ${x1} ${y1}"/>`;
+      ports.add(`${x0.toFixed(1)},${y0.toFixed(1)}`); ports.add(`${x1.toFixed(1)},${y1.toFixed(1)}`);
+    }));
+    html += [...ports].map((p) => { const [x, y] = p.split(','); return `<circle cx="${x}" cy="${y}" r="4"/>`; }).join('');
+    svg.innerHTML = html;
+    wires = [...svg.querySelectorAll('path')];
+  };
+
+  // ── hover / focus / tap ──
+  const HINT = '<p class="sk-hint">The shading in each box is roughly how confident I am with it.</p>';
+  const light = (skillIds, projIds, title, text) => {
+    board.classList.toggle('picking', skillIds.length > 0);
+    note.innerHTML = title ? `<h4>${title}</h4><p>${text}</p>` : HINT;
+    note.classList.toggle('show', !!title);
+    board.querySelectorAll('.sk-node').forEach((e) => e.classList.toggle('on', skillIds.includes(+e.dataset.skill)));
+    board.querySelectorAll('.sk-proj').forEach((e) => e.classList.toggle('on', projIds.includes(e.dataset.proj)));
+    wires.forEach((w) => {
+      const on = skillIds.includes(+w.dataset.s) && projIds.includes(w.dataset.p);
+      w.classList.toggle('on', on);
+      if (on) svg.insertBefore(w, svg.querySelector('circle'));   // lit lines on top
     });
   };
-
-  // Render a category. `animate` plays the fade-out first so switching
-  // tabs cross-fades instead of snapping.
-  // The detail panel sits BESIDE the list, not over or under it, so it can
-  // never cover the row you're about to hover. Both live in a wrapper, and
-  // the panel only hides once the cursor leaves the wrapper entirely —
-  // that way you can move onto the panel to click a project chip.
-  const wrap = document.createElement('div');
-  wrap.className = 'skill-layout';
-  gridEl.parentNode.insertBefore(wrap, gridEl);
-  wrap.appendChild(gridEl);
-
-  const panel = document.createElement('div');
-  panel.className = 'skill-panel';
-  panel.innerHTML = '<div class="skill-panel-inner"></div>';
-  wrap.appendChild(panel);
-  const panelInner = panel.querySelector('.skill-panel-inner');
-
-  const hideDetail = () => panel.classList.remove('show');
-  wrap.addEventListener('mouseleave', hideDetail);
-
-  // Point the panel's arrow at the row being hovered. Measured at hover time
-  // because the panel is sticky — its box moves independently of the list.
-  const aimArrow = (row) => {
-    if (!row) return;
-    const r = row.getBoundingClientRect();
-    const p = panel.getBoundingClientRect();
-    const y = (r.top + r.height / 2) - p.top;
-    // keep the arrow inside the panel's edges so it never floats off a corner
-    const clamped = Math.max(18, Math.min(p.height - 18, y));
-    panel.style.setProperty('--arrow-y', clamped + 'px');
+  const clear = () => light([], []);
+  const pickSkill = (i) => light([i], skills[i].uses, skills[i].name, skills[i].detail || '');
+  const pickProj = (id) => {
+    const ids = skills.map((s, i) => i).filter((i) => skills[i].uses.includes(id));
+    light(ids, [id], nodes.find((p) => p.id === id).title, [...new Set(ids.map((i) => skills[i].name))].join(', '));
   };
+  board.querySelectorAll('.sk-node').forEach((e) => ['mouseenter', 'focus', 'click'].forEach((ev) => e.addEventListener(ev, () => pickSkill(+e.dataset.skill))));
+  board.querySelectorAll('.sk-proj').forEach((e) => ['mouseenter', 'focus'].forEach((ev) => e.addEventListener(ev, () => pickProj(e.dataset.proj))));
+  board.addEventListener('mouseleave', () => { clear(); if (board.contains(document.activeElement)) document.activeElement.blur(); });
+  // touch: tapping anywhere else, or scrolling the board away, closes it
+  document.addEventListener('pointerdown', (e) => { if (!board.contains(e.target)) clear(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting) clear(); }).observe(board);
 
-  const showDetail = (s, row) => {
-    panel.classList.add('show');
-    aimArrow(row);
-    const links = skillProjectLinks(s.projects);
-    panelInner.innerHTML = `
-      <span class="skill-panel-name">${s.name}</span>
-      <p class="skill-panel-text">${s.detail || ''}</p>
-      ${links}`;
-    panelInner.classList.remove('swap');
-    void panelInner.offsetWidth;            // restart the fade
-    panelInner.classList.add('swap');
-  };
-
-  const iconHtml = (s) => {
-    if (s.svg) return `<i class="skill-icon skill-icon-svg" aria-hidden="true">${s.svg}</i>`;
-    const list = s.icons || [s.icon];
-    return `<i class="skill-icon${list.length > 1 ? ' skill-icon-multi' : ''}" aria-hidden="true">` +
-      list.map((c) => `<i class="${c}"></i>`).join('') + '</i>';
-  };
-
-  const markup = (category) => SKILLS[category].map((s, i) => {
-      const pct = Math.max(0, Math.min(100, s.pct || 0));
-      const flag = (s.projects && s.projects.length) ? '<span class="skill-link-flag" aria-hidden="true">\u2197</span>' : '';
-      return `
-        <div class="skill-row" style="--i:${i}" data-idx="${i}">
-          <div class="skill-top">
-            ${iconHtml(s)}
-            <span class="skill-name">${s.name}</span>${flag}
-            <span class="skill-bar"><span class="skill-bar-fill" style="width:${pct}%" data-pct="${pct}"></span></span>
-            <span class="skill-pct">${pct}%</span>
-          </div>
-          <div class="skill-inline">
-            <p class="skill-inline-text">${s.detail || ''}</p>
-            ${skillProjectLinks(s.projects)}
-          </div>
-        </div>`;
-    }).join('');
-
-  let currentCat = null;
-
-  const render = (category) => {
-    currentCat = category;
-    const set = SKILLS[category];
-    gridEl.innerHTML = markup(category);
-    gridEl.querySelectorAll('.skill-row').forEach((row) => {
-      const s = set[Number(row.dataset.idx)];
-      row.addEventListener('mouseenter', () => showDetail(s, row));
-    });
-    hideDetail();
-    gridEl.classList.remove('is-leaving');
-    animateBars();
-  };
-
-  // Categories hold different numbers of skills, so switching tabs used to
-  // grow and shrink the section and shove the rest of the page around.
-  // Measure the tallest category once, then pin the list — and the panel
-  // beside it — to that height so the section never changes size.
-  const sizeLayout = () => {
-    const keep = gridEl.innerHTML;
-    gridEl.style.minHeight = '';
-    let max = 0;
-    categories.forEach((cat) => {
-      gridEl.innerHTML = markup(cat);
-      max = Math.max(max, gridEl.offsetHeight);
-    });
-    gridEl.innerHTML = keep;
-    // a zero reading means layout isn't ready (webfonts still loading, or
-    // the section is off-screen) — pinning to 0 would clip the panel
-    if (max > 0) {
-      gridEl.style.minHeight = max + 'px';
-      panel.style.height = max + 'px';
-    }
-  };
-
-  let sizeTimer;
-  const resize = () => {
-    clearTimeout(sizeTimer);
-    sizeTimer = setTimeout(() => { sizeLayout(); render(currentCat); }, 150);
-  };
-  window.addEventListener('resize', resize, { passive: true });
-  // re-measure once webfonts have landed, since they change row heights
-  window.addEventListener('load', resize);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
-
-  // fade the old list out, swap, fade the new one in (rows stagger via CSS).
-  // The pending timer is always cleared first — without that, clicking a tab
-  // mid-fade rendered the new category and then got overwritten by the
-  // previous one when the old timer fired.
-  let switchTimer;
-  const switchTo = (category) => {
-    clearTimeout(switchTimer);
-    if (prefersReducedMotion) { render(category); return; }
-    gridEl.classList.add('is-leaving');
-    switchTimer = setTimeout(() => render(category), 170);
-  };
-
-  categories.forEach((cat, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'tab' + (i === 0 ? ' active' : '');
-    btn.textContent = cat;
-    btn.type = 'button';
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-    btn.addEventListener('click', () => {
-      if (btn.classList.contains('active')) return;
-      tabsEl.querySelectorAll('.tab').forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-      btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
-      switchTo(cat);
-    });
-    tabsEl.appendChild(btn);
-  });
-  sizeLayout();
-  render(categories[0]);
+  clear();
+  draw();
+  if ('ResizeObserver' in window) new ResizeObserver(() => { draw(); clear(); }).observe(board);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { draw(); clear(); });
 }
 
-// ── Projects: homepage zigzag ──────────────────────────────────
+// ── Projects ───────────────────────────────────────────────────
 function buildPreviewMedia(media) {
   if (!media) return '<div class="proj-placeholder">▣ PREVIEW</div>';
   if (media.type === 'image') return `<img src="${media.src}" alt="" class="proj-img" onerror="this.parentElement.innerHTML='<div class=\\'proj-placeholder\\'>▣ PREVIEW</div>'">`;
@@ -260,16 +182,15 @@ function buildProjects() {
   // Two flags keep entries out of this list:
   //   hidden: true    → a deep dive into one system, linked from its parent
   //   scale: 'small'  → smaller work, rendered as a compact card below
-  // Both also stay out of the 01/02/03 numbering.
   PROJECTS.filter((p) => !p.hidden && p.scale !== 'small').forEach((p, i) => {
     const row = document.createElement('article');
     row.className = 'project-row' + (i % 2 ? ' reversed' : '');
     const status = p.status ? `<span class="project-status">${p.status}</span>` : '';
 
     const links = [
-      `<a href="project.html?id=${encodeURIComponent(p.id)}" class="btn btn-primary">Read more →</a>`,
+      `<a href="project.html?id=${encodeURIComponent(p.id)}" class="btn btn-primary">Read more</a>`,
       p.github ? `<a href="${p.github}" target="_blank" rel="noopener" class="btn btn-ghost"><i class="devicon-github-original"></i> GitHub</a>` : '',
-      p.download ? `<a href="${p.download}" class="btn btn-ghost" download>↓ Build</a>` : ''
+      p.download ? `<a href="${p.download}" class="btn btn-ghost" download>Download</a>` : ''
     ].join('');
 
     // Deep-dive child pages, reachable straight from the homepage rather
@@ -282,7 +203,6 @@ function buildProjects() {
         <span class="skills-label">Deep dive${subs.length > 1 ? 's' : ''}</span>
         ${subs.map((s) => `<a class="sub-link" href="project.html?id=${encodeURIComponent(s.id)}">
           <span class="sub-link-title">${s.title}</span>
-          <span class="sub-link-arrow" aria-hidden="true">→</span>
         </a>`).join('')}
       </div>` : '';
 
@@ -290,10 +210,9 @@ function buildProjects() {
       <div class="project-media">${buildPreviewMedia(p.media)}</div>
       <div class="project-info">
         <div class="project-head">
-          <span class="project-num">0${i + 1}</span>
+          <h3 class="project-title">${p.title}</h3>
           ${status}
         </div>
-        <h3 class="project-title">${p.title}</h3>
         <p class="project-desc">${p.short}</p>
         <div class="project-skills">
           <span class="skills-label">Skills used &amp; acquired</span>
@@ -353,7 +272,7 @@ function buildSmallProjects() {
              onerror="this.parentElement.classList.add('is-empty'); this.remove();">`
       : '';
 
-    return `<a class="small-card reveal-up" href="project.html?id=${encodeURIComponent(p.id)}">
+    return `<a class="small-card" href="project.html?id=${encodeURIComponent(p.id)}">
       <div class="small-card-media${src ? '' : ' is-empty'}">${thumb}</div>
       <div class="small-card-body">
         <div class="small-card-head">
@@ -362,7 +281,7 @@ function buildSmallProjects() {
         </div>
         <p class="small-card-desc">${p.short || ''}</p>
         <div class="skill-pills">${pills}</div>
-        <span class="small-card-cta">Read more <span aria-hidden="true">→</span></span>
+        <span class="small-card-cta">Read more</span>
       </div>
     </a>`;
   }).join('');
@@ -373,23 +292,22 @@ function buildNow() {
   const list = document.getElementById('nowList');
   if (!list || typeof NOW === 'undefined') return;
   list.innerHTML = NOW.map((n) => `
-    <article class="now-card reveal-up">
+    <article class="now-card">
       <span class="now-tag">${n.tag}</span>
       <h3 class="now-title">${n.title}</h3>
       <p class="now-text">${n.text}</p>
-      ${n.link ? `<a class="now-link" href="${n.link.href}">${n.link.label} \u2192</a>` : ''}
+      ${n.link ? `<a class="now-link" href="${n.link.href}">${n.link.label}</a>` : ''}
     </article>`).join('');
 }
 
-// ── Scroll reveal ──────────────────────────────────────────────
-function setupReveal() {
-  const rows = document.querySelectorAll('.project-row, .small-card');
-  if (!rows.length) return;
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) { rows.forEach((r) => r.classList.add('in-view')); return; }
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  rows.forEach((r) => obs.observe(r));
+// ── Section titles: the line under them draws itself in ─────────
+function setupTitleLines() {
+  const els = document.querySelectorAll('.section-title');
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('drawn')); return; }
+  const obs = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('drawn'); obs.unobserve(e.target); }
+  }), { threshold: 0.6 });
+  els.forEach((e) => obs.observe(e));
 }
 
 // ── Mouse spotlight + scroll progress bar ──────────────────────
@@ -551,12 +469,14 @@ function setupPageTransitions() {
 //  FRACTIONAL scroll position, not a whole section index — so while the
 //  page scrolls it slides continuously down the rail instead of hopping
 //  from one item to the next, which looked like stuttering.
-function buildSideNav(items) {
+//  `theme` picks what moves along the rail, see side-menus.js.
+function buildSideNav(items, theme) {
   items = items.filter((it) => it && document.getElementById(it.id));
   if (items.length < 2) return;
 
   const nav = document.createElement('nav');
   nav.className = 'sidenav';
+  nav.dataset.theme = theme || 'pencil';
   nav.setAttribute('aria-label', 'Section navigation');
   nav.innerHTML = '<ul class="sn-list"><span class="sn-marker" aria-hidden="true"></span>' +
     items.map((it) => `
@@ -566,6 +486,8 @@ function buildSideNav(items) {
   document.body.appendChild(nav);
 
   const list = nav.querySelector('.sn-list');
+  const scene = SIDE_MENUS.build(nav.dataset.theme, list, items.length);
+  if (scene) nav.classList.add('has-scene');
   const marker = nav.querySelector('.sn-marker');
   const links = Array.from(nav.querySelectorAll('.sn-link'));
   const targets = items.map((it) => document.getElementById(it.id));
@@ -625,6 +547,7 @@ function buildSideNav(items) {
     const hi = Math.min(links.length - 1, lo + 1);
     const y = linkTops[lo] + (linkTops[hi] - linkTops[lo]) * (pos - lo);
     marker.style.transform = `translateY(${y}px)`;
+    if (scene) scene(pos);
 
     // the label nearest the pill is the lit one
     const idx = Math.max(0, Math.min(links.length - 1, Math.round(pos)));
@@ -670,43 +593,12 @@ function setupNav() {
   }));
 }
 
-// ── Generic scroll reveal for any .reveal-up element ───────────
-function setupRevealUp() {
-  const els = document.querySelectorAll('.reveal-up');
-  if (!els.length) return;
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in-view')); return; }
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  els.forEach((e) => obs.observe(e));
-}
-
-// ── 3D tilt + cursor glow on project media ─────────────────────
-function setupTilt() {
-  if (prefersReducedMotion || !window.matchMedia('(pointer:fine)').matches) return;
-  document.querySelectorAll('.project-media').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      const rx = (py - 0.5) * -8;   // tilt up/down
-      const ry = (px - 0.5) * 10;   // tilt left/right
-      card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-      card.style.setProperty('--mx', `${px * 100}%`);
-      card.style.setProperty('--my', `${py * 100}%`);
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-  });
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   buildSkills();
   buildProjects();
   buildSmallProjects();
   buildNow();
-  setupReveal();
-  setupRevealUp();
-  setupTilt();
+  setupTitleLines();
   setupEffects();
   setupNav();
   buildSideNav([
@@ -716,7 +608,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'projects', label: 'Projects' },
     { id: 'now',      label: 'Right now' },
     { id: 'contact',  label: 'Contact' }
-  ]);
+  ], 'pencil');
   setupSmoothAnchors();
   setupPageTransitions();
   const yr = document.getElementById('year');

@@ -17,9 +17,13 @@
   <title>Damyan Peychev — Game Programmer / Developer</title>
   <meta name="description" content="Portfolio of Damyan Peychev, game programmer and developer.">
 
+  <link rel="icon" href="assets/logo/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/logo/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo/logo-180.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="style.css">
@@ -28,11 +32,8 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- mouse spotlight glow -->
-  <div id="spotlight" class="spotlight" aria-hidden="true"></div>
-
   <header class="topbar">
-    <a href="#home" class="brand">Damyan&nbsp;Peychev<span class="brand-dot">.</span></a>
+    <a href="#home" class="brand">Damyan&nbsp;Peychev</a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -50,47 +51,39 @@
 
     <!-- ═══════════════ HERO ═══════════════ -->
     <section class="hero" id="home">
-      <div class="hero-aurora hero-aurora-1" aria-hidden="true"></div>
-      <div class="hero-aurora hero-aurora-2" aria-hidden="true"></div>
-
       <div class="hero-inner">
         <div class="hero-text">
-          <div class="hero-eyebrow"><span class="eyebrow-line"></span>GAME PROGRAMMER / DEVELOPER</div>
           <h1 class="hero-name">Damyan<br><span class="hero-name-last">Peychev</span></h1>
+          <p class="hero-role">Game programmer / developer</p>
           <p class="hero-desc">
             I mostly write gameplay code — combat, enemy AI, and the systems
-            underneath them. Right now that&rsquo;s The Hunt, a horror roguelike in
-            Unreal where I&rsquo;m the only programmer, so the melee combat and the
-            procedural level generation are both mine. Third year at Saxion.
+            underneath them. Right now I&rsquo;m making a factory game in Unreal.
+            I&rsquo;m also the only programmer on The Hunt, a horror roguelike where I
+            did the melee combat and the procedural level generation. Third year at
+            Saxion.
           </p>
           <div class="cta-row">
-            <a href="#projects" class="btn btn-primary">View work →</a>
+            <a href="#projects" class="btn btn-primary">View my work</a>
             <a href="https://github.com/Damyan23" class="btn btn-ghost" target="_blank" rel="noopener"><i class="devicon-github-original"></i> GitHub</a>
             <a href="https://www.linkedin.com/in/damyan-peychev-6114a7296/" class="btn btn-ghost" target="_blank" rel="noopener"><i class="devicon-linkedin-plain"></i> LinkedIn</a>
           </div>
         </div>
 
-        <div class="hero-photo-card">
-          <div class="hero-photo-glow" aria-hidden="true"></div>
+        <figure class="hero-photo-card">
           <div class="hero-photo-frame">
-            <img src="assets/me.jpg" alt="Photo of Damyan Peychev" class="hero-photo"
-                 onerror="this.style.display='none'; this.parentElement.classList.add('photo-missing');">
-            <div class="hero-photo-shade" aria-hidden="true"></div>
-            <div class="hero-photo-tag">SAXION · NL</div>
-            <div class="hero-photo-badge"><span class="badge-dot"></span>OPEN TO WORK</div>
+            <img src="assets/me.jpg" alt="Photo of Damyan Peychev" class="hero-photo">
           </div>
-        </div>
+          <span class="hero-photo-badge">open to work</span>
+          <figcaption>me, studying at Saxion, NL</figcaption>
+        </figure>
       </div>
-
-      <a href="#about" class="scroll-cue" aria-label="Scroll down">↓</a>
     </section>
 
     <div class="content-flow">
 
     <!-- ═══════════════ ABOUT ═══════════════ -->
     <section class="section" id="about">
-      <div class="section-num reveal-up"><span class="accent">01</span> &nbsp;/&nbsp; About</div>
-      <h2 class="section-title reveal-up">Gameplay programming, mostly. Whatever else the project needs, otherwise.</h2>
+      <h2 class="section-title">About me</h2>
       <div class="about-grid">
         <div>
           <p class="prose">
@@ -115,17 +108,17 @@
           </p>
         </div>
         <div class="about-cards">
-          <div class="about-card reveal-up">
+          <div class="about-card">
             <div class="about-card-year">2020</div>
             <div class="about-card-text">Took my first game-development course and never really stopped.</div>
           </div>
-          <div class="about-card reveal-up">
+          <div class="about-card">
             <div class="about-card-year">2023</div>
             <div class="about-card-text">Started at Saxion — Creative Media &amp; Game Technologies.</div>
           </div>
-          <div class="about-card reveal-up">
-            <div class="about-card-year">Internship · 5 months</div>
-            <div class="about-card-text">Artking Studios — gameplay code and UI on a racing game in Unity.</div>
+          <div class="about-card">
+            <div class="about-card-year">Internship</div>
+            <div class="about-card-text">5 months at Artking Studios, gameplay code and UI for a racing game in Unity.</div>
           </div>
         </div>
       </div>
@@ -133,17 +126,15 @@
 
     <!-- ═══════════════ SKILLS ═══════════════ -->
     <section class="section" id="skills">
-      <div class="section-num reveal-up"><span class="accent">02</span> &nbsp;/&nbsp; Skills</div>
-      <h2 class="section-title reveal-up">What I work with</h2>
-      <p class="section-sub">Tap a tile for how I picked it up &amp; how confident I am.</p>
-      <div class="tabs" role="tablist" aria-label="Skill categories" id="skillTabs"></div>
-      <div class="skill-grid" id="skillGrid"></div>
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">Hover or tap a skill to see what I used it in, or a project to see what went into it.</p>
+      <!-- built by buildSkills() in script.js from SKILLS and PROJECTS -->
+      <div class="skill-map" id="skillMap"></div>
     </section>
 
     <!-- ═══════════════ PROJECTS ═══════════════ -->
     <section class="section" id="projects">
-      <div class="section-num reveal-up"><span class="accent">03</span> &nbsp;/&nbsp; Selected work</div>
-      <h2 class="section-title reveal-up">Things I've built</h2>
+      <h2 class="section-title">Projects</h2>
       <div class="project-list" id="projectList"></div>
 
       <!-- Smaller work. Cards come from PROJECTS entries flagged
@@ -151,7 +142,6 @@
            itself when there are none. -->
       <div class="small-head" id="smallHead">
         <h3 class="small-title">Other things I&rsquo;ve built</h3>
-        <p class="small-sub">Deep dives into a single system, plus smaller projects and experiments.</p>
       </div>
       <div class="small-grid" id="smallList"></div>
     </section>
@@ -159,16 +149,13 @@
     <!-- ═══════════════ CURRENTLY WORKING ON ═══════════════ -->
     <!-- Cards come from the NOW array in script.js — edit them there -->
     <section class="section" id="now">
-      <div class="section-num reveal-up"><span class="accent">04</span> &nbsp;/&nbsp; Right now</div>
-      <h2 class="section-title reveal-up">What I'm working on</h2>
-      <p class="section-sub">What I&rsquo;m actually spending time on.</p>
+      <h2 class="section-title">What I'm working on</h2>
       <div class="now-grid" id="nowList"></div>
     </section>
 
     <!-- ═══════════════ CONTACT ═══════════════ -->
     <section class="section" id="contact">
-      <div class="section-num reveal-up"><span class="accent">05</span> &nbsp;/&nbsp; Contact</div>
-      <h2 class="section-title reveal-up">Get in touch.</h2>
+      <h2 class="section-title">Contact</h2>
       <p class="prose">If you want to talk about a job, a project, or anything on this site, email is easiest.</p>
       <a href="mailto:d.peychev12@gmail.com" class="contact-email">d.peychev12@gmail.com</a>
       <div class="cta-row">
@@ -185,6 +172,7 @@
   <footer><p>© <span id="year"></span> Damyan Peychev</p></footer>
 
   <script src="projects-data.js"></script>
+  <script src="side-menus.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

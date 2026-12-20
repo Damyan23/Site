@@ -18,6 +18,9 @@
 //             • Google Drive: use 'https://drive.google.com/uc?export=download&id=FILE_ID'
 //             (Cloud links can't be 100% forced — providers may still show a page.)
 //  status : optional short label shown as a pill on the card (e.g. 'Vertical slice')
+//  nav    : what moves along the side menu on the detail page. One of
+//           conveyor, map, road, dunes, skewer, maze, render3d, spider, pencil
+//           (drawn in side-menus.js). Leave out for the pencil.
 //  meta   : optional object of label→value pairs shown as a grouped info
 //           block on the detail page sidebar, e.g.
 //           meta: { Role: 'Gameplay Programmer', Engine: 'Unity', Year: '2024', Team: 'Solo' }
@@ -45,6 +48,9 @@
 //  │ { type:'details',  summary:'Label on the closed box',       │
 //  │                    blocks:[ …any blocks… ],                 │
 //  │                    open:false }   // open:true = starts open│
+//  │ { type:'todo',     items:['[x] done','[ ] not done'] }      │
+//  │ { type:'log',      items:[ { date:'1 Jan', text:'…' } ] }   │
+//  │                    // dated progress entries, newest first  │
 //  └─────────────────────────────────────────────────────────────┘
 //
 //  ── details: keeping the page a short read ──
@@ -160,6 +166,19 @@ const IMAGE_SIZES = {
   'assets/Hex-Map/hero.png':                  [1600, 900],
   'assets/Hex-Maze/hero.png':                 [1600, 900],
 
+  // ── Animated diagrams ──
+  'assets/The-Hunt/board-generation.svg': [1600, 860],
+  'assets/The-Hunt/combo-window.svg': [1600, 800],
+  'assets/Castle-Siege/event-system.svg': [1600, 800],
+  'assets/Castle-Siege/cannon-arc.svg': [1600, 800],
+  'assets/The-Scorch/discovery.svg': [1600, 800],
+  'assets/Jiefs-Diner/chop.svg': [1600, 800],
+  'assets/Spider/foot-step.svg': [1600, 800],
+  'assets/OpenGL/lighting.svg': [1600, 640],
+
+  // ── Factory game ──
+  'assets/Factory-Game/production-line.svg':  [1600, 900],
+
   // ── Procedural spider ──
   'assets/Spider/hero.png':                   [1600, 900],
   'assets/Spider/terrain.png':                [1920, 1080],   // TODO measure
@@ -190,6 +209,7 @@ const IMAGE_SIZES = {
 const PROJECTS = [
   {
     id: 'the-hunt',
+    nav: 'map',
     title: 'The Hunt',
     short: 'A third-person horror roguelike in Unreal Engine 5 \u2014 Soulslike combat meets a procedural, Slay the Spire-style board. Sole engineer on a two-person team. Most of my time went into combat feel and the board generator; what I am proudest of is coming in having only ever used Unity and still getting every core system working end to end in C++.',
     media: { type: 'video', src: 'https://assets.dpeychev.dev/the-hunt.mp4', poster: 'assets/The-Hunt/hero-map.jpg' },
@@ -246,6 +266,7 @@ const PROJECTS = [
 
       { type: 'heading', text: 'Combat feel: combos, reactions, and feedback' },
       { type: 'text', text: 'A Soulslike lives or dies on how combat feels, so a lot of the work went into responsiveness and readability. The attack animations support combos through input buffering: each animation carries two notifies, \u201copen combo window\u201d and \u201cclose combo window\u201d (notifies are markers that fire events at exact moments in an animation). If the player clicks inside that window the input is stored, and when the window closes the character flows straight into the next attack. That buffering is what makes strings feel chainable rather than locking you into isolated swings.' },
+      { type: 'image', src: 'assets/The-Hunt/combo-window.svg', caption: 'The same click twice. The first one comes too early and gets ignored, the second one lands in the window and gets stored.' },
       { type: 'gallery', images: ['assets/The-Hunt/animation_notifier_attack1.png', 'assets/The-Hunt/animation_notifier_attack2.png'], fit: 'natural', caption: 'Animation notifiers for combo timing — the exact moments that let attack inputs flow into the next hit cleanly.' },
       { type: 'details', summary: 'Hit reactions, cues, and parry frames', blocks: [
           { type: 'text', text: 'On top of that I added directional hit reactions \u2014 a function works out which direction a hit came from so the matching front, back, or side animation plays, making incoming damage far easier to read. Feedback is layered on through GAS Gameplay Cues: two camera-shake profiles (a heavy one when the player is hit, a shorter punchier one when an enemy is), per-enemy Niagara hit particles, distinct spark VFX for blocks and parries, and per-weapon sound pools that pick a random hit, swing, block, or parry sound on play. ' },
@@ -268,6 +289,7 @@ const PROJECTS = [
 
       { type: 'heading', text: 'The procedural Slay the Spire-style board' },
       { type: 'text', text: 'The roguelike board was the most algorithmically novel part of the project, and I had no prior experience with anything like it. The key insight came early: the board is fundamentally a graph problem, not a spatial one \u2014 the challenge is producing the right connectivity, not placing rooms in space. That reframing led to a four-stage generation pipeline that runs fresh every run, so the path is different every time.' },
+      { type: 'image', src: 'assets/The-Hunt/board-generation.svg', caption: 'The four stages, on a small example board.' },
       { type: 'details', summary: 'The four-stage generation pipeline', blocks: [
           { type: 'text', text: 'Stage one \u2014 scattering the nodes. Poisson-disk sampling distributes points randomly but with a guaranteed minimum distance between them, so the nodes feel naturally spread out rather than clumping together or landing on a rigid grid.' },
           { type: 'image', src: 'assets/The-Hunt/map-poisson.jpg', caption: 'Stage one \u2014 Poisson-disk sampling scatters nodes with a natural, even spread.' },
@@ -353,6 +375,7 @@ const PROJECTS = [
       { type: 'heading', text: 'Why a graph and not a level' },
       { type: 'text', text: 'My first instinct was to think about this as a space: where do the nodes sit, how far apart, how do I stop them overlapping. That framing gets you stuck quickly, because none of those questions are the ones that decide whether the board is any good.' },
       { type: 'text', text: 'The reframe that unlocked it was realising the board is a graph problem, not a spatial one. What matters is which nodes connect to which — the connectivity. Where they sit on screen is presentation. Once I stopped trying to design a layout and started trying to produce a set of connections, the problem split cleanly into stages I could solve one at a time: place some points, decide which pairs are neighbours, then find routes through the result.' },
+      { type: 'image', src: 'assets/The-Hunt/board-generation.svg', caption: 'The whole generator on a small example board, before going through the stages one by one.' },
       { type: 'image', src: 'assets/The-Hunt/sts-reference.jpg', caption: 'The reference point — Slay the Spire\u2019s branching map.' },
 
       { type: 'heading', text: 'Stage one: scattering the nodes' },
@@ -410,7 +433,70 @@ const PROJECTS = [
     ]
   },
   {
+    id: 'factory-game',
+    nav: 'conveyor',
+    title: 'Factory Game',
+    short: 'A factory game I\u2019m making in Unreal. You mine ore, move it around on conveyors and smelt it. I\u2019m still working on it, so far there\u2019s a miner, conveyors and a smelter. Most of the work went into how the machines connect and pass items to each other.',
+    media: { type: 'image', src: 'assets/Factory-Game/production-line.svg' },
+    skills: ['C++', 'Unreal Engine 5', 'Gameplay Systems', 'Data Assets', 'Instanced Meshes'],
+    status: 'In development',
+    meta: { Role: 'Solo', Engine: 'Unreal Engine 5 (C++)', Year: '2026, ongoing' },
+    github: '',
+    download: '',
+    content: [
+      { type: 'text', text: 'This is a factory game I\u2019m making in Unreal Engine 5 with C++. You mine ore, put it on conveyors and turn it into something else. I started it in November and I work on it every day, so this page changes as I add stuff.' },
+      { type: 'image', src: 'assets/Factory-Game/production-line.svg', caption: 'What works at the moment. I\u2019ll swap this for gameplay footage later.' },
+
+      { type: 'heading', text: 'What\u2019s in it right now' },
+      { type: 'text', text: 'You can place a miner, conveyors and a smelter. The miner has to be on an ore node. It digs up iron ore and the conveyor takes it to the smelter, which makes iron ingots out of it. That\u2019s the whole game for now.' },
+
+      { type: 'heading', text: 'Placing things' },
+      { type: 'text', text: 'Everything goes on a grid, and one cell is 2 by 2 metres. When you pick something to build you get a transparent version of it that follows your mouse and snaps to the cells. If something is already standing there it changes colour and you can\u2019t place it.' },
+      { type: 'text', text: 'You can rotate it too. If a machine isn\u2019t square it takes up different cells when you turn it, so the grid swaps its width and length before checking if there\u2019s space.' },
+      { type: 'text', text: 'Each machine has a small data asset with its name, its size and which class to spawn. To make something new buildable I create another one of those and add it to the list in the build component.' },
+
+      { type: 'heading', text: 'Connecting machines' },
+      { type: 'text', text: 'Machines have ports on them, which are basically small spheres where items come in or go out. When you place a machine, its ports check if they\u2019re touching a port on another machine, and if one is an output and the other is an input they connect. So you don\u2019t have to link anything yourself, you just put things next to each other.' },
+      { type: 'text', text: 'The ore nodes have a port too. That\u2019s how the miner knows which ore it\u2019s on and how pure it is.' },
+      { type: 'details', summary: 'How items get passed along', blocks: [
+        { type: 'text', text: 'The conveyor does most of the work here. If it has space at the start, it asks the machine behind it for an item. When an item gets to the end, it tries to give it to whatever is connected there.' },
+        { type: 'text', text: 'If the smelter is full the item just waits at the end, and the ones behind it stop too with a bit of space between them. The conveyor keeps trying every frame, so once there\u2019s room it starts moving again.' },
+      ] },
+
+      { type: 'heading', text: 'How the machines work' },
+      { type: 'text', text: 'The miner and the smelter use the same base class. It has the inventory and a timer, and each machine only adds its own check for whether it can work and what happens when the timer fires. The miner adds ore. The smelter takes the ingredients from its recipe and adds the result.' },
+      { type: 'text', text: 'If a machine can\u2019t work, the timer gets paused, and it checks again when something in its inventory changes. The recipes are data assets as well, so I can add one in the editor without touching the code.' },
+
+      { type: 'heading', text: 'Items on the conveyor' },
+      { type: 'text', text: 'The items on a conveyor aren\u2019t actors, because with a lot of conveyors that would be way too many of them. The conveyor just keeps a list of what\u2019s on it and how far each item has moved, and draws them with instanced meshes.' },
+      { type: 'text', text: 'When an item leaves, its instance gets hidden and used again for the next one, so it isn\u2019t adding and removing instances all the time.' },
+
+      // Tick something off by changing [ ] to [x]
+      { type: 'heading', text: 'To do' },
+      { type: 'todo', items: [
+        '[x] grid and placing machines',
+        '[x] miner and ore nodes',
+        '[x] conveyors',
+        '[x] smelter and recipes',
+        '[ ] removing machines',
+        '[ ] more ores and recipes',
+        '[ ] its own model for the smelter, it still uses the miner\u2019s'
+      ] },
+
+      // ── Add new updates at the TOP. One line each. ──
+      { type: 'heading', text: 'Updates' },
+      { type: 'log', items: [
+        { date: '20 Dec 2026', text: 'Items on the conveyor use instanced meshes now.' },
+        { date: '17 Dec 2026', text: 'Added the smelter and recipes.' },
+        { date: '15 Dec 2026', text: 'The miner puts its ore on conveyors.' },
+        { date: '13 Dec 2026', text: 'Added the miner and ore nodes.' },
+        { date: '11 Dec 2026', text: 'First commit, with the grid and placing machines.' }
+      ] }
+    ]
+  },
+  {
     id: 'castle-siege',
+    nav: 'road',
     title: 'Castle Siege',
     short: 'A 3D tower-defence prototype in Unity — build towers along the route, spend what the dead drop, keep the castle standing. Most of my time went into the status-effect system: burns and slows are data assets with their own build-up rules, so adding a new one means authoring an asset rather than editing tower or enemy code. What I am proudest of is that nothing in the game holds a reference to anything else — every system just reacts to events.',
     media: { type: 'video', src: 'assets/Castle-Siege/castle-siege.mp4', poster: 'assets/Castle-Siege/hero.png' },
@@ -429,6 +515,7 @@ const PROJECTS = [
       { type: 'heading', text: 'How it fits together' },
       { type: 'text', text: 'Two ideas hold the codebase up. The first is a single object, GameManager, owning the handful of systems everything else needs to reach: input, placement, gold, damage numbers, selection. They are wired up once at startup, so no script ever goes searching the scene for another one.' },
       { type: 'text', text: 'The second is that systems never call each other directly — they announce things. When an enemy dies it raises an event, and three unrelated systems answer on their own terms: gold goes up, the wave counter ticks down, a coin label floats off the corpse. None of them knows the other two exist. Same for buying a tower, the castle taking a hit, winning the game. The rule was that a system may read from GameManager, but may only tell the rest of the game something by raising an event.' },
+      { type: 'image', src: 'assets/Castle-Siege/event-system.svg', caption: 'What happens when an enemy dies. The numbers are just an example.' },
       { type: 'text', text: 'I drew a class diagram alongside the code rather than reconstructing one at the end, and it earned its keep — a class with arrows running out to six others is usually a class doing too much. It runs to about forty types, so the images below show one region of it at a time.' },
       { type: 'note', text: 'The complete diagram, as vector, if you want to see the whole shape at once.', href: 'assets/Castle-Siege/UML_Diagram.pdf', label: 'Open the full diagram (PDF)' },
       { type: 'image', src: 'assets/Castle-Siege/uml-managers.png', caption: 'The manager layer. Every arrow out of EventManager, bottom left, is an announcement something else chose to listen for.' },
@@ -462,6 +549,7 @@ const PROJECTS = [
       { type: 'heading', text: 'Projectiles' },
       { type: 'text', text: 'All projectiles share a base class handling the boring half: damage, speed, lifespan, movement, and noticing when they hit something. The ballista bolt is the simple case — it flies straight and damages what it reaches.' },
       { type: 'text', text: 'The cannonball does not chase anything. On firing it locks in where it launched from and where it is going to land, then follows a curved arc between the two, facing along that curve so it reads as a real shell rather than a sliding object. When it lands it damages everything nearby, weaker the further out. That makes the cannon different to play with: it punishes a bunched-up group, and it misses if the target has moved on.' },
+      { type: 'image', src: 'assets/Castle-Siege/cannon-arc.svg', caption: 'How a shot works. The start and the landing spot are fixed when it fires, and the damage gets lower further from the middle.' },
       { type: 'image', src: 'assets/Castle-Siege/cannon-explosion.png', caption: 'The cannon fires on an arc and hits an area, rather than tracking one enemy.' },
       { type: 'image', src: 'assets/Castle-Siege/uml-projectiles.png', caption: 'The base class does the flying; each type only overrides what happens on impact.' },
       { type: 'details', summary: 'The arc, in detail', blocks: [
@@ -513,6 +601,7 @@ const PROJECTS = [
   // ═══════════════════════════════════════════════════════════════
   {
     id: 'the-scorch',
+    nav: 'dunes',
     title: 'The Scorch',
     short: 'A 3D open-world desert adventure in Unity \u2014 sail a sand boat between ancient ruins, and rebuild a lost world\u2019s story from what you find. One of two engineers on a six-person team. My focus was the in-world book that carries the journal, map, inventory and settings as one interface, and I am proud that it holds together across pausing, tab switching and scene changes instead of coming apart at the seams.',
     media: { type: 'video', src: 'https://assets.dpeychev.dev/The-Scorch-Trailer.mp4', poster: 'assets/The-Scorch/hero.png' },
@@ -535,6 +624,7 @@ const PROJECTS = [
 
       { type: 'heading', text: 'Discovery: map and journal from the same event' },
       { type: 'text', text: 'The discovery system was the most important technical piece of the prototype. I connected the journal and map to the same structure-visited event: when a Structure entered range, it was added to the visited list, its icon was activated on the map, and its JournalEntry was added to the journal. In practice this meant one trigger produced two different views of the same world-state change, which kept the exploration loop coherent.' },
+      { type: 'image', src: 'assets/The-Scorch/discovery.svg', caption: 'One visit fills in both the map and the journal.' },
       { type: 'gallery', images: ['assets/The-Scorch/map_nothing.png', 'assets/The-Scorch/map.png'], caption: 'The map before and after discovery — empty at first, then filled in as the player learns the world.' },
       { type: 'details', summary: 'Journal entries and lore as data', blocks: [
         { type: 'text', text: 'The technical flow was straightforward but useful: Structure exposes the linked JournalEntry via GetJournalEntry(), GetEntryName(), and GetEntryText(), while EntriesManager reads the visitedStructures list and instantiates journal entries on demand. The map side was handled by MapManager.Update(), which finds nearby Structure objects and activates the matching map icon by name. That created a shared data flow across the whole discovery system and kept the world-state logic centralised instead of duplicated across panels.' },
@@ -566,6 +656,7 @@ const PROJECTS = [
   },
   {
     id: 'jiefs-diner',
+    nav: 'skewer',
     title: "Jief's Diner",
     short: 'A time-based cooking game for PC and mobile, built with Sliding Dog \u2014 the PC is the kitchen, and you swing a phone around as a motion controller \u2014 chopping by moving it up and down, stirring by moving it across. Most of my time went into the networking that holds the two devices together, and what I am proudest of is that a physical movement made in the air reliably becomes a cooking action in a game running on a machine nobody is touching.',
     media: { type: 'video', src: 'assets/Jiefs-Diner/gameplay.mp4', poster: 'assets/Jiefs-Diner/hero.png' },
@@ -600,6 +691,7 @@ const PROJECTS = [
       { type: 'text', text: 'The phone is not a screen with buttons on it. It is a motion controller. You chop by moving the phone up and down, you stir by moving it from side to side, and every cooking action has its own physical movement, so what the player does with their hands roughly resembles what the character does in the kitchen. Almost nothing is tapped.' },
       { type: 'text', text: 'That is a far more awkward thing to turn into a game action than a button press. A button has an obvious moment of truth. A movement is a continuous stream of orientation and acceleration readings arriving many times a second, most of it noise, because a hand holding a phone is never perfectly still. Something has to watch that stream and decide when a chop has genuinely happened \u2014 and where that decision gets made turned out to be the biggest architectural choice in the project.' },
       { type: 'text', text: 'I put it on the phone. The phone reads its own accelerometer and gyroscope, decides for itself whether a movement looked like a chop or a stir, and sends the server a single message saying the action happened. The sensor stream never leaves the device. There is still a command sitting in the code for sending raw input across, written and then never called, because in the end it was not needed.' },
+      { type: 'image', src: 'assets/Jiefs-Diner/chop.svg', caption: 'Six chops. The phone decides what counts as a chop, and the PC only counts them.' },
       { type: 'text', text: 'That divides the work unevenly. The server counts actions, holds the cooking state and receives the chosen ingredients. But the phone is what interprets the motion, what judges whether a movement qualified, and \u2014 once enough actions have registered \u2014 what works out the resulting dish and reports it back. The server takes the client at its word on all of it.' },
       { type: 'text', text: 'That was a decision rather than an accident, though not one I would defend as general practice. The game is single-player: there is no opponent to gain anything from a faked chop, and the only person a dishonest client could rob is the person holding it. I was also short on time, and trusting the phone was by a good margin the easier of the two roads. At the time it looked like the right trade.' },
       { type: 'image', src: 'assets/Jiefs-Diner/network-diagram.svg', caption: 'Which side of the connection makes each decision \u2014 and how little of it the server actually checks.' },
@@ -641,6 +733,7 @@ const PROJECTS = [
   // ═══════════════════════════════════════════════════════════════
   {
     id: 'hex-map-generator',
+    nav: 'maze',
     hidden: true,
     // HIDDEN \u2014 hex map page is offline until the generator works again. Uncomment to restore.
     // `parent` is what places a hidden page into the "Other things I've built" grid.
@@ -744,6 +837,7 @@ const PROJECTS = [
   // ═══════════════════════════════════════════════════════════════
   {
     id: 'hex-maze',
+    nav: 'maze',
     scale: 'small',
     title: 'Hex maze generator',
     short: 'A hex grid that carves itself into a maze with one of three algorithms, then solves it \u2014 every step animated.',
@@ -775,6 +869,7 @@ const PROJECTS = [
   },
   {
     id: 'opengl-renderer',
+    nav: 'render3d',
     scale: 'small',
     title: 'OpenGL renderer',
     short: 'A 3D renderer built from scratch in C++ and OpenGL \u2014 empty window to lit, textured shapes with a free-look camera.',
@@ -798,6 +893,7 @@ const PROJECTS = [
 
       { type: 'heading', text: 'Lighting' },
       { type: 'text', text: 'Lighting is three things added together in the fragment shader: a flat ambient term so nothing is pure black, a diffuse term from the angle between the surface and the light, and a specular highlight from the angle between the surface and your eye. On top of that, two textures per object decide how it responds \u2014 one for its colour, one for how shiny each part of it is, which is what makes the metal edges of the crate catch light the wood does not.' },
+      { type: 'image', src: 'assets/OpenGL/lighting.svg', caption: 'The three parts on their own, and added together, with the light moving around.' },
       { type: 'text', text: 'I then built the three light types on the same shader: a directional light with parallel rays for the sun, a point light that falls off with distance, and a spotlight cone attached to the camera.' },
       { type: 'gallery', images: ['assets/OpenGL/gl-directional.png', 'assets/OpenGL/gl-pointlight.png', 'assets/OpenGL/gl-spotlight.png'], caption: 'Directional, point, and the spotlight cone that follows the camera.' },
 
@@ -807,6 +903,7 @@ const PROJECTS = [
   },
   {
     id: 'procedural-spider',
+    nav: 'spider',
     scale: 'small',
     title: 'Procedurally animated spider',
     short: 'A spider that walks with no walk animation \u2014 legs place their own feet on whatever terrain is under them.',
@@ -821,6 +918,7 @@ const PROJECTS = [
       { type: 'heading', text: 'One leg at a time' },
       { type: 'text', text: 'Each leg gets a two-bone IK constraint, so instead of rotating joints I move a single target and the leg bends to reach it. Next to each leg sits an invisible marker \u2014 its home position, the spot on the ground it would ideally be standing on. Every frame that marker casts a ray straight down, snaps itself to whatever it hits, and orients to match the slope. So the home position is always a real, reachable point on the actual geometry, not a guess.' },
       { type: 'text', text: 'The foot itself does not follow that marker. It stays exactly where it was planted, and only when the distance between it and its home position passes a threshold does it pick up and take a step. That is the whole trick. A foot that follows its target continuously slides; a foot that waits until it is stretched too far and then commits to a step reads as walking.' },
+      { type: 'image', src: 'assets/Spider/foot-step.svg', caption: 'The blue cross is the home position, the dashed line is the ray, and the circle is how far the foot may be from it before it steps.' },
       { type: 'image', src: 'assets/Spider/gizmos.png', caption: 'The debug view \u2014 each foot\u2019s home position, the radius it is allowed to stretch to before stepping, and the ray finding the ground.' },
       { type: 'text', text: 'The step itself is an arc rather than a slide: the foot lifts, travels over, and sets down, following a curve from where it was to where it is going with a raised midpoint, easing in and out so it does not start and stop abruptly. On the way it also rotates to match the angle of the ground it is about to land on.' },
 

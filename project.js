@@ -2,7 +2,7 @@
 //  PROJECT DETAIL PAGE LOGIC
 //  Reads ?id= from the URL, finds that project in PROJECTS
 //  Block types: heading, text, image, gallery, video, clip, clips,
-//  quote, columns, note, details
+//  quote, columns, note, details, log, todo
 //  (projects-data.js), and renders its content blocks in order.
 // ════════════════════════════════════════════════════════════════
 function getParam(name) {
@@ -65,7 +65,6 @@ function renderBlock(block, nested) {
       const inner = (block.blocks || []).map((b) => renderBlock(b, true)).join('');
       return `<details class="block-details"${block.open ? ' open' : ''}>
                 <summary class="details-summary">
-                  <span class="details-chevron" aria-hidden="true">\u203a</span>
                   <span class="details-title">${esc(block.summary)}</span>
                   <span class="details-hint" aria-hidden="true"></span>
                 </summary>
@@ -136,6 +135,26 @@ function renderBlock(block, nested) {
       return `<div class="block-note"><p>${esc(block.text)}</p>${btn}</div>`;
     }
 
+    // todo: a checklist. '[x] done thing' is ticked, '[ ] other thing' is not.
+    case 'todo': {
+      const rows = (block.items || []).map((t) => {
+        const done = /^\[x\]/i.test(t);
+        return `<li class="${done ? 'done' : ''}">${esc(t.replace(/^\[.?\]\s*/, ''))}${done ? '<span class="sr-only"> (done)</span>' : ''}</li>`;
+      }).join('');
+      return `<ul class="block-todo">${rows}</ul>`;
+    }
+
+    // log: dated progress entries for a project still in development.
+    // Newest first — add a line to the top of `items`.
+    case 'log': {
+      const rows = (block.items || []).map((it) => `
+        <li class="log-row">
+          <span class="log-date">${esc(it.date)}</span>
+          <span class="log-text">${esc(it.text)}</span>
+        </li>`).join('');
+      return `<ul class="block-log">${rows}</ul>`;
+    }
+
     case 'gallery': {
       const imgs = (block.images || []).map((src) => mediaFrame(src, block.caption)).join('');
       // 2 images side by side, 3+ wraps into a grid — set as a data attr for CSS
@@ -162,7 +181,7 @@ function renderNotFound(root) {
     <div class="detail-notfound">
       <h1 class="detail-title">Project not found</h1>
       <p class="prose">That project doesn’t exist (or the link is wrong).</p>
-      <a href="index.html#projects" class="btn btn-primary">← Back to projects</a>
+      <a href="index.html#projects" class="btn btn-primary">Back to projects</a>
     </div>`;
 }
 
@@ -183,9 +202,6 @@ function renderProject(root, p, index) {
     ? p.content.map((b) => renderBlock(b)).join('')
     : `<p class="block-text">${esc(p.short || '')}</p>`;
 
-  const skills = (p.skills || [])
-    .map((s) => `<span class="pill">${esc(s)}</span>`).join('');
-
   const githubBtn = p.github
     ? `<a href="${esc(p.github)}" target="_blank" rel="noopener" class="btn btn-primary"><i class="devicon-github-original"></i> View on GitHub</a>`
     : '';
@@ -194,7 +210,7 @@ function renderProject(root, p, index) {
   // (e.g. assets/build.zip). For cloud links it's ignored by the browser, so the
   // provider decides — use the &download=1 / uc?export=download tricks in the data file.
   const downloadBtn = p.download
-    ? `<a href="${esc(p.download)}" class="btn btn-ghost" download>↓ Download build</a>`
+    ? `<a href="${esc(p.download)}" class="btn btn-ghost" download>Download the build</a>`
     : '';
 
   const actions = githubBtn + downloadBtn;
@@ -210,7 +226,7 @@ function renderProject(root, p, index) {
     if (parent) {
       pager = `
         <div class="detail-pager">
-          <a href="project.html?id=${encodeURIComponent(parent.id)}" class="pager-link">← Back to ${esc(parent.title)}</a>
+          <a href="project.html?id=${encodeURIComponent(parent.id)}" class="pager-link">Back to ${esc(parent.title)}</a>
         </div>`;
     }
   } else if (siblings.length > 1 && sIndex !== -1) {
@@ -218,8 +234,8 @@ function renderProject(root, p, index) {
     const next = siblings[(sIndex + 1) % siblings.length];
     pager = `
       <div class="detail-pager">
-        <a href="project.html?id=${encodeURIComponent(prev.id)}" class="pager-link">← ${esc(prev.title)}</a>
-        <a href="project.html?id=${encodeURIComponent(next.id)}" class="pager-link pager-next">${esc(next.title)} →</a>
+        <a href="project.html?id=${encodeURIComponent(prev.id)}" class="pager-link">Previous: ${esc(prev.title)}</a>
+        <a href="project.html?id=${encodeURIComponent(next.id)}" class="pager-link pager-next">Next: ${esc(next.title)}</a>
       </div>`;
   }
 
@@ -249,7 +265,6 @@ function renderProject(root, p, index) {
     const rows = subs.map((s) => `
       <a class="sub-link" href="project.html?id=${encodeURIComponent(s.id)}">
         <span class="sub-link-title">${esc(s.title)}</span>
-        <span class="sub-link-arrow" aria-hidden="true">→</span>
       </a>`).join('');
     subBlock = `
       <div class="info-group">
@@ -259,12 +274,12 @@ function renderProject(root, p, index) {
   }
 
   root.innerHTML = `
-    <a href="${parent ? `project.html?id=${encodeURIComponent(parent.id)}` : 'index.html#projects'}" class="detail-back">${parent ? `← ${esc(parent.title)}` : '← All projects'}</a>
+    <a href="${parent ? `project.html?id=${encodeURIComponent(parent.id)}` : 'index.html#projects'}" class="detail-back">${parent ? `Back to ${esc(parent.title)}` : 'Back to all projects'}</a>
 
     <div class="detail-grid">
       <div class="detail-main">
         <header class="detail-head" id="overview">
-          <span class="detail-num">${parent ? `${esc(parent.title)} · Deep dive` : `Project 0${sIndex >= 0 ? sIndex + 1 : index + 1}`}</span>
+          ${parent ? `<span class="detail-num">Part of ${esc(parent.title)}</span>` : ''}
           <div class="detail-title-row">
             <h1 class="detail-title">${esc(p.title)}</h1>
             ${p.status ? `<span class="detail-status">${esc(p.status)}</span>` : ''}
@@ -278,7 +293,7 @@ function renderProject(root, p, index) {
         ${subBlock}
         <div class="info-group">
           <span class="info-group-label">Skills used &amp; acquired</span>
-          <div class="skill-pills">${skills}</div>
+          <div class="skill-pills">${(p.skills || []).map((k) => `<span class="pill">${esc(k)}</span>`).join('')}</div>
         </div>
         ${actions ? `<div class="detail-actions">${actions}</div>` : ''}
       </aside>
@@ -397,12 +412,14 @@ function setupPageTransitions() {
 //  FRACTIONAL scroll position, not a whole section index — so while the
 //  page scrolls it slides continuously down the rail instead of hopping
 //  from one item to the next, which looked like stuttering.
-function buildSideNav(items) {
+//  `theme` picks what moves along the rail, see side-menus.js.
+function buildSideNav(items, theme) {
   items = items.filter((it) => it && document.getElementById(it.id));
   if (items.length < 2) return;
 
   const nav = document.createElement('nav');
   nav.className = 'sidenav';
+  nav.dataset.theme = theme || 'pencil';
   nav.setAttribute('aria-label', 'Section navigation');
   nav.innerHTML = '<ul class="sn-list"><span class="sn-marker" aria-hidden="true"></span>' +
     items.map((it) => `
@@ -412,6 +429,8 @@ function buildSideNav(items) {
   document.body.appendChild(nav);
 
   const list = nav.querySelector('.sn-list');
+  const scene = SIDE_MENUS.build(nav.dataset.theme, list, items.length);
+  if (scene) nav.classList.add('has-scene');
   const marker = nav.querySelector('.sn-marker');
   const links = Array.from(nav.querySelectorAll('.sn-link'));
   const targets = items.map((it) => document.getElementById(it.id));
@@ -471,6 +490,7 @@ function buildSideNav(items) {
     const hi = Math.min(links.length - 1, lo + 1);
     const y = linkTops[lo] + (linkTops[hi] - linkTops[lo]) * (pos - lo);
     marker.style.transform = `translateY(${y}px)`;
+    if (scene) scene(pos);
 
     // the label nearest the pill is the lit one
     const idx = Math.max(0, Math.min(links.length - 1, Math.round(pos)));
@@ -865,7 +885,10 @@ document.addEventListener('DOMContentLoaded', () => {
     Array.from(root.querySelectorAll('.block-heading'))
       .map((h) => ({ id: h.id, label: h.textContent.trim() }))
   );
-  buildSideNav(items);
+  // a deep dive uses its parent's side menu unless it has its own
+  const p = PROJECTS[index];
+  const parent = PROJECTS.find((x) => x.id === p.parent);
+  buildSideNav(items, p.nav || (parent && parent.nav));
   setupSmoothAnchors();
   setupPageTransitions();
 });
